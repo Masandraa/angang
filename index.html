@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07061a" />
+  <meta name="description" content="Happy 1st Monthiversary — Dec 7, 2026. A card for my sweetest girl." />
+  <title>Happy 1st Monthiversary 💗 — Dec 7, 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="locked">
+  <div class="sky-bg">
+    <!-- Starfield & Confetti/Fireworks Canvas -->
+    <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Background Audio (About You - The 1975) -->
+    <audio id="bg-music" loop preload="auto">
+      <source src="musick/about%20uu.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Floating Music Player + Flowing Lyrics Pill -->
+    <div id="music-dock" class="music-dock is-hidden">
+      <div id="music-pill" class="music-pill" aria-label="Music player">
+        <button id="music-toggle" class="music-btn" type="button" aria-label="Play or pause music">
+          <span id="music-disc" class="music-disc" aria-hidden="true">♪</span>
+        </button>
+        <div class="music-meta">
+          <span class="music-title">About You</span>
+          <span class="music-artist">The 1975</span>
+        </div>
+        <div class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button id="music-mute" class="music-mute" type="button" aria-label="Mute or unmute">🔊</button>
+      </div>
+
+      <div id="lyrics-pill" class="lyrics-pill" aria-live="polite">
+        <span class="lyrics-icon" aria-hidden="true">✦</span>
+        <span id="lyrics-line" class="lyrics-line">I know a place…</span>
+        <button id="lyrics-close" class="lyrics-close" type="button" title="Hide lyrics"
+          aria-label="Toggle lyrics">✕</button>
+      </div>
+    </div>
+
+    <!-- Floating Fireworks Trigger Pill -->
+    <button id="fireworks-pill" class="fireworks-pill is-hidden" type="button" title="Launch sky fireworks!"
+      aria-label="Launch fireworks in the night sky">
+      <span aria-hidden="true">🎆</span>
+      <span>Fireworks</span>
+    </button>
+
+    <!-- Constellation Side Navigation Dots -->
+    <nav id="chapter-nav" class="chapter-nav is-hidden" aria-label="Section navigation">
+      <a href="#top" class="chapter-dot is-active" data-section="top" title="Top"><span>Top</span></a>
+      <a href="#letter" class="chapter-dot" data-section="letter" title="Letter"><span>Letter</span></a>
+      <a href="#wish" class="chapter-dot" data-section="wish" title="Wish"><span>Wish</span></a>
+      <a href="#surprises" class="chapter-dot" data-section="surprises"
+        title="Little Surprises"><span>Surprises</span></a>
+      <a href="#gift" class="chapter-dot" data-section="gift" title="Gift & Photo Booth"><span>Gift</span></a>
+    </nav>
+
+    <!-- Launch Overlay -->
+    <div id="launch-overlay" class="launch-overlay" role="dialog" aria-modal="true"
+      aria-label="Open monthiversary card">
+      <div class="stars-layer stars-overlay" aria-hidden="true"></div>
+
+      <span aria-hidden="true" class="deco deco-1 animate-floaty-slow" style="animation-delay: 0s;">✦</span>
+      <span aria-hidden="true" class="deco deco-2 animate-floaty-slow" style="animation-delay: 0.6s;">🎈</span>
+      <span aria-hidden="true" class="deco deco-3 animate-floaty-slow" style="animation-delay: 1.1s;">❀</span>
+      <span aria-hidden="true" class="deco deco-4 animate-floaty-slow" style="animation-delay: 0.3s;">🎉</span>
+      <span aria-hidden="true" class="deco deco-5 animate-floaty-slow" style="animation-delay: 0.9s;">✦</span>
+      <span aria-hidden="true" class="deco deco-6 animate-floaty-slow" style="animation-delay: 1.4s;">🥂</span>
+      <span aria-hidden="true" class="deco deco-7 animate-floaty-slow" style="animation-delay: 0.4s;">✦</span>
+      <span aria-hidden="true" class="deco deco-8 animate-floaty-slow" style="animation-delay: 1.7s;">💗</span>
+
+      <div class="launch-content">
+        <div class="monogram-badge">1st</div>
+        <p class="launch-script">For My Sweetest Girl</p>
+        <h1 class="launch-heading">A little celebration<br />is waiting inside</h1>
+        <p class="launch-sub">
+          Confetti on launch, a candle to blow out, little surprises to scratch, a photo booth gift full of our memories
+          — and <em>About You</em> playing just for you.
+        </p>
+
+        <button id="open-card-btn" class="launch-btn group" type="button">
+          <span class="pulse-ring" aria-hidden="true"></span>
+          <span>Open your card</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="launch-hint">🔊 sound on — confetti included</p>
+      </div>
+    </div>
+
+    <!-- Main Page Content -->
+    <main class="main-content">
+      <!-- HERO SECTION -->
+      <section id="top" class="hero-section">
+        <span aria-hidden="true" class="hero-deco h-deco-1 animate-floaty" style="animation-delay: 0s;">✦</span>
+        <span aria-hidden="true" class="hero-deco h-deco-2 animate-floaty-slow" style="animation-delay: 0.4s;">🎈</span>
+        <span aria-hidden="true" class="hero-deco h-deco-3 animate-sway" style="animation-delay: 0.8s;">❀</span>
+        <span aria-hidden="true" class="hero-deco h-deco-4 animate-floaty" style="animation-delay: 1.2s;">🎉</span>
+        <span aria-hidden="true" class="hero-deco h-deco-5 animate-bounce-soft" style="animation-delay: 1.6s;">✦</span>
+        <span aria-hidden="true" class="hero-deco h-deco-6 animate-floaty-slow" style="animation-delay: 2s;">🥳</span>
+
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <p class="kicker">Dec 7, 2026 — one month of us</p>
+
+          <h1 class="hero-title">
+            <span class="hero-script">Happy</span>
+            <span class="gold-foil hero-display">Monthiversary</span>
+          </h1>
+
+          <p class="hero-intro">
+            To <span class="highlight-gold">My Sweetest Girl</span> — yesterday, 7 December 2026, was our special day.
+            One month of laughing, staying, and choosing each other. This one's yours,
+            <span class="hero-signoff">with love, always yours</span>
+          </p>
+
+          <div class="hero-date-badge glass-card">
+            <span class="date-badge-dot" aria-hidden="true">✦</span>
+            <span>Celebrating Yesterday · <strong>7 December 2026</strong> · Happy 1st Monthiversary</span>
+            <span class="date-badge-dot" aria-hidden="true">💗</span>
+          </div>
+
+          <p class="sparkle-tip">✨ Tip: Tap the sky for sparkles, or scroll back up to launch fireworks 🎆</p>
+
+          <a href="#letter" class="scroll-cue">
+            <span>Scroll for the good stuff</span>
+            <span class="scroll-pill" aria-hidden="true">
+              <span class="scroll-dot"></span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- LETTER SECTION -->
+      <section id="letter" class="section-pad">
+        <div class="container-narrow">
+          <div class="section-head reveal">
+            <p class="kicker">A note for you</p>
+            <h2 class="section-title">
+              One month of us <span class="title-script">for you</span>
+            </h2>
+            <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+          </div>
+
+          <article class="glass-card paper-card reveal">
+            <button id="wax-seal-btn" class="wax-seal" type="button" title="Tap the seal"
+              aria-label="Tap wax seal for a secret note">
+              💗
+            </button>
+            <div id="wax-secret" class="wax-secret is-hidden" aria-live="polite">
+              setiap kata di surat ini tulus buat kamu 💗
+            </div>
+
+            <p class="letter-p drop-cap">
+              Happy 1st monthiversary, my sweetest girl! 💗 Yesterday was such a special day for us! Thank you for
+              coming into my life, for making me smile and laugh, and for always staying even through our
+              misunderstandings. Always remember, I love you as long as you want me to, and I hope we get to spend many
+              more months and years together. Baby, I love you moreeeeeeeee!! 💞🫂🥹🫰🏻💗💗👑👸🏻
+            </p>
+
+            <div class="letter-footer">
+              <div class="ornament-sm" aria-hidden="true">✦ ✦ ✦</div>
+              <div class="letter-sign">
+                <p class="sign-script">Always yours</p>
+                <p class="sign-ps">P.S. Yesterday, 7 Dec 2026 was our day 💗</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WISH / CANDLE SECTION -->
+      <section id="wish" class="section-pad">
+        <div class="container-narrow text-center">
+          <div class="section-head reveal">
+            <p class="kicker">Make a wish</p>
+            <h2 class="section-title">
+              Blow out the candle <span class="title-script">&amp; a secret appears</span>
+            </h2>
+            <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+          </div>
+
+          <div class="glass-card candle-card reveal">
+            <div class="candle-stage">
+              <div class="candle-line" aria-hidden="true"></div>
+              <div id="candle-glow" class="candle-glow" aria-hidden="true"></div>
+
+              <div class="flame-assembly">
+                <div id="flame-tilt" class="flame-tilt">
+                  <div id="candle-flame" class="flame-glow animate-flicker">
+                    <div class="flame-inner"></div>
+                  </div>
+                </div>
+                <div id="candle-smoke" class="candle-smoke" aria-hidden="true"></div>
+                <div class="candle-wick"></div>
+              </div>
+
+              <div class="candle-body">
+                <div class="candle-stripe-coral"></div>
+                <div class="candle-stripe-mint"></div>
+                <div class="candle-wax-top"></div>
+              </div>
+              <div class="candle-holder"></div>
+            </div>
+
+            <div class="blow-progress-track">
+              <div id="blow-progress-bar" class="blow-progress-bar"></div>
+            </div>
+
+            <div id="candle-controls" class="candle-controls">
+              <p id="candle-status-text" class="candle-hint">
+                Hold the button — or use your microphone and actually blow.
+              </p>
+
+              <button id="hold-blow-btn" class="blow-btn" type="button">
+                <span id="hold-blow-fill" class="blow-btn-fill" aria-hidden="true"></span>
+                <span class="blow-btn-label">🌬️ Hold to blow</span>
+              </button>
+
+              <button id="mic-blow-btn" class="mic-btn" type="button">
+                🎙 Blow with your breath
+              </button>
+            </div>
+
+            <!-- Revealed Secret Wish -->
+            <div id="wish-revealed" class="wish-revealed is-hidden" aria-live="polite">
+              <p class="wish-badge">✨ Wish Unlocked ✨</p>
+              <p class="wish-script-head">My wish for us</p>
+              <blockquote class="wish-quote">
+                “Jangan bosen-bosen sama aku, yaa. Aku mau jadi tempat kamu cerita tentang apa pun, tempat kamu pulang
+                ketika hari-harimu nggak baik-baik aja. Aku mau kita selalu terbuka, saling percaya, saling memahami,
+                dan terus mengusahakan satu sama lain. Aku mau banyak cerita, kenangan, dan hal-hal sederhana bareng
+                kamu. Semoga kita selalu punya alasan untuk tetap memilih satu sama lain. Intinya, aku mau kamu, aku mau
+                kita, and I hope it's always us. I love you, pretty girl! 💗🫂”
+              </blockquote>
+              <button id="relight-btn" class="mic-btn" type="button">
+                🕯️ Relight candle
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LITTLE SURPRISES: SCRATCH-OFF CARD & JAR OF REASONS -->
+      <section id="surprises" class="section-pad">
+        <div class="container-wide text-center">
+          <div class="section-head reveal">
+            <p class="kicker">Play with me</p>
+            <h2 class="section-title">
+              Little surprises <span class="title-script">just for you</span>
+            </h2>
+            <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+          </div>
+
+          <div class="surprises-grid reveal">
+            <!-- Scratch-off Secret Card -->
+            <article class="glass-card surprise-card">
+              <p class="kicker">Secret voucher</p>
+              <h3 class="surprise-title">🪙 Gosok Kartu Rahasia</h3>
+              <p class="surprise-sub">Gosok lapisan emasnya pakai jari atau kursor untuk lihat hadiah rahasianya.</p>
+
+              <div class="scratch-box">
+                <div class="scratch-under">
+                  <span class="scratch-under-badge">🎟️ SPECIAL COUPON</span>
+                  <p class="scratch-under-text">
+                    1× peluk paling lama + bebas pilih jajanan/makanan favorit kamu pas kita ketemu nanti 🫂💗
+                  </p>
+                </div>
+                <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+              </div>
+
+              <div class="surprise-footer">
+                <span id="scratch-status" class="scratch-status">Gosok perlahan ya ✨</span>
+                <button id="scratch-reset-btn" class="ghost-pill-btn" type="button">↻ Ulangi gosok</button>
+              </div>
+            </article>
+
+            <!-- Jar of Little Things -->
+            <article class="glass-card surprise-card">
+              <p class="kicker">Jar of little things</p>
+              <h3 class="surprise-title">🫙 Alasan Kenapa Kamu Spesial</h3>
+              <p class="surprise-sub">Ambil satu catatan kecil dari toples kapan pun kamu butuh senyum.</p>
+
+              <div class="jar-stage">
+                <div class="glow-jar" aria-hidden="true">
+                  <div class="jar-lid"></div>
+                  <div class="jar-glass">
+                    <span class="jar-float jf-1">💗</span>
+                    <span class="jar-float jf-2">✦</span>
+                    <span class="jar-float jf-3">🌸</span>
+                    <span class="jar-float jf-4">💛</span>
+                    <span class="jar-float jf-5">✨</span>
+                  </div>
+                </div>
+
+                <div id="jar-note-card" class="jar-note-card" aria-live="polite">
+                  <span id="jar-note-index" class="jar-note-index">Note #1</span>
+                  <p id="jar-note-text" class="jar-note-text">
+                    Klik tombol di bawah untuk mengambil satu catatan manis dari toples ini 💗
+                  </p>
+                </div>
+              </div>
+
+              <div class="surprise-footer justify-center">
+                <button id="draw-note-btn" class="gold-pill-btn" type="button">✨ Ambil 1 catatan</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GIFT + PHOTO BOOTH & VIDEO MEMORIES SECTION -->
+      <section id="gift" class="section-pad">
+        <div class="container-wide text-center">
+          <div class="section-head reveal">
+            <p class="kicker">A gift, from me</p>
+            <h2 class="section-title">
+              Unwrap me <span class="title-script">&amp; see our memories</span>
+            </h2>
+            <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+          </div>
+
+          <!-- Gift Box Stage (Before Unwrapping) -->
+          <div id="gift-wrapped-stage" class="gift-stage-wrap reveal">
+            <div id="gift-box" role="button" tabindex="0" class="gift-box"
+              aria-label="Unwrap the gift to reveal our photo booth and video memories">
+              <div id="gift-aura" class="gift-aura" aria-hidden="true"></div>
+
+              <div class="gift-inner-box">
+                <div class="gift-inner-radial"></div>
+                <div class="gift-inner-bottom"></div>
+                <div class="gift-inner-icon"><span>🎞️</span></div>
+              </div>
+
+              <!-- 4 Wrapping Paper Quadrants -->
+              <div class="wrap-paper wrap-tl" aria-hidden="true"></div>
+              <div class="wrap-paper wrap-tr" aria-hidden="true"></div>
+              <div class="wrap-paper wrap-bl" aria-hidden="true"></div>
+              <div class="wrap-paper wrap-br" aria-hidden="true"></div>
+
+              <!-- Vertical Ribbon -->
+              <div class="gift-ribbon-v" aria-hidden="true"></div>
+
+              <!-- Gift Lid + Bow -->
+              <div id="gift-lid" class="gift-lid-wrap">
+                <div class="gift-lid" aria-hidden="true">
+                  <div class="gift-lid-ribbon"></div>
+                  <div class="gift-bow">
+                    <div class="bow-loop bow-left"></div>
+                    <div class="bow-loop bow-right"></div>
+                    <div class="bow-knot"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p id="gift-prompt" class="gift-prompt">
+                <span class="inline-block animate-bounce-soft" aria-hidden="true">👆</span>
+                <span id="gift-prompt-text">Tap the ribbon to tear the paper</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Unwrapped Gift Content: Photo Booth Collage & Video Memories -->
+          <div id="gift-gallery-stage" class="gift-gallery-stage is-hidden">
+            <div class="glass-card gallery-reveal-banner">
+              <div class="gallery-banner-top">
+                <div>
+                  <p class="kicker">Gift unwrapped · our memories</p>
+                  <h3 class="gallery-heading">
+                    Our little <span class="title-script">photo booth &amp; clips</span>
+                  </h3>
+                </div>
+                <div class="gallery-actions-top">
+                  <span id="photo-count-pill" class="count-pill">15 photos · 2 videos</span>
+                  <button id="rewrap-btn" class="ghost-pill-btn" type="button">🎁 Wrap again</button>
+                </div>
+              </div>
+
+              <!-- Main Gift Tabs: Photo Booth vs Video Memories -->
+              <div class="gift-tabs" role="tablist" aria-label="Gift contents">
+                <button id="tab-photos-btn" type="button" class="gift-tab is-active" role="tab" aria-selected="true">
+                  🎞️ Photo Booth (15)
+                </button>
+                <button id="tab-videos-btn" type="button" class="gift-tab" role="tab" aria-selected="false">
+                  🎬 Video Memories (2)
+                </button>
+              </div>
+
+              <!-- PANEL 1: Photo Booth Collage -->
+              <div id="panel-photos">
+                <p class="gallery-sub">
+                  All our captured frames arranged into photo booth strips. Tap any frame to zoom in, switch
+                  themes/filters, or click <strong>⬇️ Simpan Strip</strong> to download your favorite strip!
+                </p>
+
+                <!-- Interactive Photo Booth Toolbar -->
+                <div class="booth-toolbar">
+                  <div class="booth-control-group" role="group" aria-label="View mode">
+                    <button type="button" class="booth-chip is-active" data-view="strips">🎞️ Booth Strips</button>
+                    <button type="button" class="booth-chip" data-view="collage">🖼️ Polaroid Collage</button>
+                  </div>
+
+                  <div class="booth-control-group" role="group" aria-label="Strip frame theme">
+                    <button type="button" class="booth-chip is-active" data-theme="cream">Cream Paper</button>
+                    <button type="button" class="booth-chip" data-theme="midnight">Midnight Gold</button>
+                  </div>
+
+                  <div class="booth-control-group" role="group" aria-label="Photo filter">
+                    <button type="button" class="booth-chip is-active" data-filter="none">Original</button>
+                    <button type="button" class="booth-chip" data-filter="warm">Warm Film</button>
+                    <button type="button" class="booth-chip" data-filter="bw">B&amp;W</button>
+                  </div>
+
+                  <button id="shuffle-booth-btn" type="button" class="ghost-pill-btn">🔀 Acak Urutan</button>
+                </div>
+
+                <!-- Photo Booth Strips / Collage Container -->
+                <div id="photo-booth-board" class="photo-booth-board theme-cream filter-none"></div>
+
+                <!-- Discreet Customizer Toggle -->
+                <div class="gallery-manage-bar">
+                  <button id="toggle-manage-btn" class="manage-link-btn" type="button">
+                    ✨ Tambah / atur foto sendiri
+                  </button>
+                </div>
+
+                <div id="manage-dropzone" class="dropzone is-hidden">
+                  <div class="dropzone-row">
+                    <div class="dropzone-info">
+                      <span class="text-2xl" aria-hidden="true">📸</span>
+                      <div>
+                        <p class="dropzone-title">Tambah atau tarik foto ke sini</p>
+                        <p class="dropzone-sub">Disimpan di browser ini — atau klik Reset awal untuk kembali ke semua
+                          foto folder.</p>
+                      </div>
+                    </div>
+                    <div class="dropzone-btns">
+                      <button id="add-photos-btn" class="gold-pill-btn" type="button">+ Tambah foto</button>
+                      <button id="reset-photos-btn" class="ghost-pill-btn" type="button">Reset awal</button>
+                      <input id="photo-file-input" type="file" accept="image/*" multiple class="hidden-input" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 2: Mini Video Memories -->
+              <div id="panel-videos" class="is-hidden">
+                <p class="gallery-sub">
+                  Two little video clips of us — background music pauses automatically while you watch so you can hear
+                  every moment. 🎬💗
+                </p>
+
+                <div class="video-grid">
+                  <article class="video-card">
+                    <div class="video-frame">
+                      <video class="memory-video" controls playsinline preload="metadata">
+                        <source src="WhatsApp%20Video%202026-12-07%20at%2000.48.05.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <div class="video-meta">
+                      <span class="video-title">🎬 Clip #01 · Our Moment</span>
+                      <span class="video-date">07·12·26</span>
+                    </div>
+                  </article>
+
+                  <article class="video-card">
+                    <div class="video-frame">
+                      <video class="memory-video" controls playsinline preload="metadata">
+                        <source src="WhatsApp%20Video%202026-12-07%20at%2000.48.05%20(1).mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <div class="video-meta">
+                      <span class="video-title">🎬 Clip #02 · With You</span>
+                      <span class="video-date">07·12·26</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p class="footer-script">Happy monthiversary, My Sweetest Girl</p>
+      <p class="footer-meta">made with 💗 · 7 December 2026</p>
+      <p class="footer-tags">confetti · fireworks · candle wish · scratch &amp; jar · photo booth &amp; clips · about
+        you — the 1975</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Close photo">✕</button>
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="Memory photo" />
+      <figcaption id="lb-caption" class="lb-caption"></figcaption>
+    </figure>
+    <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
