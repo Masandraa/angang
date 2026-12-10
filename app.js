@@ -22,7 +22,7 @@
     { src: 'WhatsApp%20Image%202026-12-08%20at%2006.36.34.jpeg', label: 'Frame 15' },
   ];
 
-  const ABOUT_YOU_LYRICS = [
+  const YOU_LYRICS = [
     'Youre the sun to the moon',
     'Youre my ocean, painted blue',
     'You, Im nothing without you',
@@ -360,8 +360,8 @@
     if (!lyricsLine || !bgMusic || bgMusic.paused) return;
     lyricsLine.classList.add('is-fading');
     setTimeout(() => {
-      lyricIndex = (lyricIndex + 1) % SONG_LYRICS.length;
-      lyricsLine.textContent = SONG_LYRICS[lyricIndex];
+      lyricIndex = (lyricIndex + 1) % YOU_LYRICS.length;
+      lyricsLine.textContent = YOU_LYRICS[lyricIndex];
       lyricsLine.classList.remove('is-fading');
     }, 360);
   }
