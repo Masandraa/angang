@@ -77,10 +77,13 @@ body.locked {
 }
 
 @keyframes twinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: var(--min-op, 0.25);
     transform: scale(0.85);
   }
+
   50% {
     opacity: var(--max-op, 0.95);
     transform: scale(1.2);
@@ -111,6 +114,7 @@ body.locked {
     opacity: 1;
     transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
   }
+
   100% {
     opacity: 0;
     transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -40px))) scale(1.25) rotate(var(--rot, 25deg));
@@ -187,36 +191,48 @@ body.locked {
 
 /* Keyframe Animations */
 @keyframes floaty {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
+
   50% {
     transform: translateY(-12px) rotate(4deg);
   }
 }
 
 @keyframes floatySlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
+
   50% {
     transform: translateY(-16px) rotate(-5deg);
   }
 }
 
 @keyframes sway {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotate(-8deg);
   }
+
   50% {
     transform: rotate(8deg);
   }
 }
 
 @keyframes bounceSoft {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-5px);
   }
@@ -227,6 +243,7 @@ body.locked {
     transform: scale(0.95);
     opacity: 0.7;
   }
+
   100% {
     transform: scale(1.22);
     opacity: 0;
@@ -357,6 +374,7 @@ body.locked {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -411,6 +429,7 @@ body.locked {
   from {
     height: 4px;
   }
+
   to {
     height: 14px;
   }
@@ -554,14 +573,57 @@ body.locked {
   user-select: none;
 }
 
-.deco-1 { left: 12%; top: 22%; color: rgba(233, 185, 95, 0.7); font-size: 1.5rem; }
-.deco-2 { left: 18%; bottom: 24%; font-size: 1.9rem; }
-.deco-3 { right: 14%; top: 26%; color: rgba(255, 111, 145, 0.7); font-size: 1.5rem; }
-.deco-4 { right: 18%; bottom: 28%; font-size: 1.9rem; }
-.deco-5 { left: 46%; top: 12%; color: rgba(200, 168, 255, 0.7); font-size: 1.25rem; }
-.deco-6 { left: 8%; top: 54%; font-size: 1.5rem; }
-.deco-7 { right: 8%; top: 60%; color: rgba(140, 240, 200, 0.7); font-size: 1.25rem; }
-.deco-8 { right: 42%; bottom: 14%; font-size: 1.5rem; }
+.deco-1 {
+  left: 12%;
+  top: 22%;
+  color: rgba(233, 185, 95, 0.7);
+  font-size: 1.5rem;
+}
+
+.deco-2 {
+  left: 18%;
+  bottom: 24%;
+  font-size: 1.9rem;
+}
+
+.deco-3 {
+  right: 14%;
+  top: 26%;
+  color: rgba(255, 111, 145, 0.7);
+  font-size: 1.5rem;
+}
+
+.deco-4 {
+  right: 18%;
+  bottom: 28%;
+  font-size: 1.9rem;
+}
+
+.deco-5 {
+  left: 46%;
+  top: 12%;
+  color: rgba(200, 168, 255, 0.7);
+  font-size: 1.25rem;
+}
+
+.deco-6 {
+  left: 8%;
+  top: 54%;
+  font-size: 1.5rem;
+}
+
+.deco-7 {
+  right: 8%;
+  top: 60%;
+  color: rgba(140, 240, 200, 0.7);
+  font-size: 1.25rem;
+}
+
+.deco-8 {
+  right: 42%;
+  bottom: 14%;
+  font-size: 1.5rem;
+}
 
 .launch-content {
   position: relative;
@@ -685,12 +747,44 @@ body.locked {
   opacity: 0.9;
 }
 
-.h-deco-1 { left: 8%; top: 18%; color: rgba(233, 185, 95, 0.65); font-size: 1.4rem; }
-.h-deco-2 { right: 10%; top: 16%; font-size: 2rem; }
-.h-deco-3 { left: 12%; bottom: 18%; color: rgba(255, 111, 145, 0.65); font-size: 1.4rem; }
-.h-deco-4 { right: 8%; bottom: 22%; font-size: 2rem; }
-.h-deco-5 { right: 26%; top: 34%; color: rgba(200, 168, 255, 0.65); font-size: 1.2rem; }
-.h-deco-6 { left: 24%; top: 38%; font-size: 1.75rem; }
+.h-deco-1 {
+  left: 8%;
+  top: 18%;
+  color: rgba(233, 185, 95, 0.65);
+  font-size: 1.4rem;
+}
+
+.h-deco-2 {
+  right: 10%;
+  top: 16%;
+  font-size: 2rem;
+}
+
+.h-deco-3 {
+  left: 12%;
+  bottom: 18%;
+  color: rgba(255, 111, 145, 0.65);
+  font-size: 1.4rem;
+}
+
+.h-deco-4 {
+  right: 8%;
+  bottom: 22%;
+  font-size: 2rem;
+}
+
+.h-deco-5 {
+  right: 26%;
+  top: 34%;
+  color: rgba(200, 168, 255, 0.65);
+  font-size: 1.2rem;
+}
+
+.h-deco-6 {
+  left: 24%;
+  top: 38%;
+  font-size: 1.75rem;
+}
 
 .hero-glow {
   position: absolute;
@@ -913,7 +1007,7 @@ body.locked {
   text-align: left;
 }
 
-.letter-p + .letter-p {
+.letter-p+.letter-p {
   margin-top: 1.5rem;
 }
 
@@ -1038,9 +1132,17 @@ body.locked {
 }
 
 @keyframes flicker {
-  0% { transform: scaleY(1) scaleX(1) rotate(-1deg); }
-  50% { transform: scaleY(1.05) scaleX(0.96) rotate(1.5deg); }
-  100% { transform: scaleY(0.97) scaleX(1.03) rotate(-0.5deg); }
+  0% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+  }
+
+  50% {
+    transform: scaleY(1.05) scaleX(0.96) rotate(1.5deg);
+  }
+
+  100% {
+    transform: scaleY(0.97) scaleX(1.03) rotate(-0.5deg);
+  }
 }
 
 .flame-inner {
@@ -1075,6 +1177,7 @@ body.locked {
     opacity: 0.7;
     transform: translateY(0) scale(0.8);
   }
+
   100% {
     opacity: 0;
     transform: translateY(-65px) translateX(12px) scale(2.8);
@@ -1244,6 +1347,7 @@ body.locked {
     opacity: 0;
     transform: translateY(14px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1356,21 +1460,38 @@ body.locked {
   position: absolute;
   width: 100px;
   height: 65px;
-  background: repeating-linear-gradient(
-    135deg,
-    #f0577c 0px,
-    #f0577c 26px,
-    #e8577a 26px,
-    #e8577a 52px
-  );
+  background: repeating-linear-gradient(135deg,
+      #f0577c 0px,
+      #f0577c 26px,
+      #e8577a 26px,
+      #e8577a 52px);
   box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.18);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
 }
 
-.wrap-tl { left: 35px; bottom: 71px; border-top-left-radius: 0.75rem; }
-.wrap-tr { right: 35px; bottom: 71px; border-top-right-radius: 0.75rem; }
-.wrap-bl { left: 35px; bottom: 6px; border-bottom-left-radius: 0.75rem; }
-.wrap-br { right: 35px; bottom: 6px; border-bottom-right-radius: 0.75rem; }
+.wrap-tl {
+  left: 35px;
+  bottom: 71px;
+  border-top-left-radius: 0.75rem;
+}
+
+.wrap-tr {
+  right: 35px;
+  bottom: 71px;
+  border-top-right-radius: 0.75rem;
+}
+
+.wrap-bl {
+  left: 35px;
+  bottom: 6px;
+  border-bottom-left-radius: 0.75rem;
+}
+
+.wrap-br {
+  right: 35px;
+  bottom: 6px;
+  border-bottom-right-radius: 0.75rem;
+}
 
 .gift-ribbon-v {
   position: absolute;
@@ -1467,12 +1588,35 @@ body.locked {
 }
 
 /* Gift Opening Animation States */
-.gift-box.is-opening .wrap-tl { transform: translate(-45px, -30px) rotate(-18deg); opacity: 0; }
-.gift-box.is-opening .wrap-tr { transform: translate(45px, -30px) rotate(18deg); opacity: 0; }
-.gift-box.is-opening .wrap-bl { transform: translate(-45px, 25px) rotate(-12deg); opacity: 0; }
-.gift-box.is-opening .wrap-br { transform: translate(45px, 25px) rotate(12deg); opacity: 0; }
-.gift-box.is-opening .gift-ribbon-v { transform: translateX(-50%) scaleY(0); opacity: 0; }
-.gift-box.is-opening .gift-lid-wrap { transform: translateX(-50%) translateY(-75px) rotate(-14deg); opacity: 0; }
+.gift-box.is-opening .wrap-tl {
+  transform: translate(-45px, -30px) rotate(-18deg);
+  opacity: 0;
+}
+
+.gift-box.is-opening .wrap-tr {
+  transform: translate(45px, -30px) rotate(18deg);
+  opacity: 0;
+}
+
+.gift-box.is-opening .wrap-bl {
+  transform: translate(-45px, 25px) rotate(-12deg);
+  opacity: 0;
+}
+
+.gift-box.is-opening .wrap-br {
+  transform: translate(45px, 25px) rotate(12deg);
+  opacity: 0;
+}
+
+.gift-box.is-opening .gift-ribbon-v {
+  transform: translateX(-50%) scaleY(0);
+  opacity: 0;
+}
+
+.gift-box.is-opening .gift-lid-wrap {
+  transform: translateX(-50%) translateY(-75px) rotate(-14deg);
+  opacity: 0;
+}
 
 /* Unwrapped Gallery Banner */
 .gift-gallery-stage {
@@ -1788,9 +1932,18 @@ body.locked {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.collage-card:nth-child(odd) { transform: rotate(-1.5deg); }
-.collage-card:nth-child(even) { transform: rotate(1.5deg); }
-.collage-card:hover { transform: translateY(-5px) rotate(0deg) scale(1.03); z-index: 4; }
+.collage-card:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.collage-card:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.collage-card:hover {
+  transform: translateY(-5px) rotate(0deg) scale(1.03);
+  z-index: 4;
+}
 
 .collage-img-wrap {
   position: relative;
@@ -2009,8 +2162,13 @@ body.locked {
   font-size: 1.65rem;
 }
 
-.lb-prev { left: 1rem; }
-.lb-next { right: 1rem; }
+.lb-prev {
+  left: 1rem;
+}
+
+.lb-next {
+  right: 1rem;
+}
 
 .lb-close:hover,
 .lb-nav:hover {
@@ -2242,11 +2400,37 @@ body.locked {
   animation: floaty 4s ease-in-out infinite;
 }
 
-.jf-1 { left: 18%; bottom: 16%; animation-delay: 0s; }
-.jf-2 { right: 20%; bottom: 26%; color: var(--gold-300); animation-delay: 0.5s; }
-.jf-3 { left: 42%; bottom: 42%; animation-delay: 1s; }
-.jf-4 { left: 22%; top: 22%; animation-delay: 1.4s; }
-.jf-5 { right: 18%; top: 20%; color: var(--lilac); animation-delay: 0.8s; }
+.jf-1 {
+  left: 18%;
+  bottom: 16%;
+  animation-delay: 0s;
+}
+
+.jf-2 {
+  right: 20%;
+  bottom: 26%;
+  color: var(--gold-300);
+  animation-delay: 0.5s;
+}
+
+.jf-3 {
+  left: 42%;
+  bottom: 42%;
+  animation-delay: 1s;
+}
+
+.jf-4 {
+  left: 22%;
+  top: 22%;
+  animation-delay: 1.4s;
+}
+
+.jf-5 {
+  right: 18%;
+  top: 20%;
+  color: var(--lilac);
+  animation-delay: 0.8s;
+}
 
 .jar-note-card {
   width: 100%;

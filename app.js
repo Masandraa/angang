@@ -23,13 +23,13 @@
   ];
 
   const ABOUT_YOU_LYRICS = [
-    'I know a place…',
-    "It's somewhere I go when I need to remember your face…",
-    'We get married in our heads…',
-    'Something to do while we try to recall how we met…',
-    'Do you think I have forgotten about you?',
-    "And there was something about you that now I can't remember…",
-    "It's the same damn thing that made my heart surrender…",
+    'Youre the sun to the moon',
+    'Youre my ocean, painted blue',
+    'You, Im nothing without you',
+    '(Without you, without you)',
+    'Youre the light in the dark',
+    'Youre the arrow through my heart',
+    'You, Im nothing without you (oh, oh)',
   ];
 
   const JAR_REASONS = [
@@ -360,8 +360,8 @@
     if (!lyricsLine || !bgMusic || bgMusic.paused) return;
     lyricsLine.classList.add('is-fading');
     setTimeout(() => {
-      lyricIndex = (lyricIndex + 1) % ABOUT_YOU_LYRICS.length;
-      lyricsLine.textContent = ABOUT_YOU_LYRICS[lyricIndex];
+      lyricIndex = (lyricIndex + 1) % SONG_LYRICS.length;
+      lyricsLine.textContent = SONG_LYRICS[lyricIndex];
       lyricsLine.classList.remove('is-fading');
     }, 360);
   }
@@ -408,7 +408,7 @@
   musicToggle?.addEventListener('click', () => {
     if (!bgMusic) return;
     if (bgMusic.paused) {
-      bgMusic.play().catch(() => {});
+      bgMusic.play().catch(() => { });
     } else {
       bgMusic.pause();
     }
@@ -580,7 +580,7 @@
       micStream = null;
     }
     if (micAudioCtx) {
-      micAudioCtx.close().catch(() => {});
+      micAudioCtx.close().catch(() => { });
       micAudioCtx = null;
     }
     if (micBlowBtn) {
@@ -843,7 +843,7 @@
       const anyPlaying = Array.from(document.querySelectorAll('.memory-video')).some((v) => !v.paused);
       if (!anyPlaying && musicWasPlayingBeforeVideo && bgMusic) {
         musicWasPlayingBeforeVideo = false;
-        bgMusic.play().catch(() => {});
+        bgMusic.play().catch(() => { });
       }
     };
     vid.addEventListener('pause', resumeIfNeeded);
